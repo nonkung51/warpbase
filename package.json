@@ -1,0 +1,24 @@
+{
+  "name": "warpbase-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Supabase-compatible Backend-as-a-Service on the Cloudflare stack",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": ["packages/*", "examples/*"],
+  "scripts": {
+    "dev": "cd packages/server && bun run dev",
+    "test": "cd packages/server && bun run test",
+    "test:unit": "cd packages/server && bun run test:unit",
+    "test:contract": "cd packages/server && bun run test:contract",
+    "typecheck": "cd packages/server && bun run typecheck && cd ../cli && bun run typecheck",
+    "test:cli": "cd packages/cli && bun run test",
+    "audit": "bun run scripts/audit.mjs",
+    "warpbase": "bun run packages/cli/src/warpbase.ts",
+    "setup": "bun run packages/cli/src/index.ts",
+    "setup:dry": "bun run packages/cli/src/index.ts --dry-run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

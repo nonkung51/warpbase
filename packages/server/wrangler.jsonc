@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "warpbase",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // D1 — replaces Postgres. database_id is a placeholder; set yours via `wrangler d1 create`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "warpbase",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "JWT_ISS": "warpbase",
+    "JWT_EXP_SECONDS": "3600"
+  }
+  // JWT_SECRET is a secret — set locally in .dev.vars, in prod via `wrangler secret put JWT_SECRET`.
+}

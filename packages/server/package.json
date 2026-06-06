@@ -1,0 +1,29 @@
+{
+  "name": "@warpbase/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The warpbase Worker — Supabase-compatible API on the Cloudflare stack",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply warpbase --local",
+    "migrate:remote": "wrangler d1 migrations apply warpbase --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run test/unit",
+    "test:contract": "vitest run test/contract",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.8.19",
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@supabase/supabase-js": "^2.48.1",
+    "@vitest/coverage-istanbul": "~3.0.5",
+    "vitest": "~3.0.5",
+    "wrangler": "^4"
+  }
+}

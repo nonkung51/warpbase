@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development. .dev.vars is gitignored.
+
+# Shared HS256 secret. Every warpbase service signs/verifies JWTs with this,
+# exactly like Supabase's JWT secret. Use a long random string in production.
+JWT_SECRET="super-secret-jwt-token-with-at-least-32-characters-long"

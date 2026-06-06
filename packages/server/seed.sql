@@ -1,0 +1,3 @@
+-- warpbase seed data — applied by `warpbase db reset`.
+-- Example:
+-- INSERT INTO todos (title, user_id) VALUES ('first task', 'some-user-id');

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/config-schema.json",
+
+  // Entry points fallow can't infer (referenced as strings, not imports):
+  //   - the example app is executed directly with `node examples/todo-app/index.mjs`
+  //   - apply-migrations.ts is a vitest `setupFiles` entry
+  "entry": ["examples/**/*.mjs", "packages/server/test/apply-migrations.ts"],
+
+  // Some helpers are exported only for same-file use (test harness, a couple of
+  // CLI internals). Don't flag an export that's consumed within its own file.
+  "ignoreExportsUsedInFile": true,
+
+  "duplicates": {
+    // The only remaining duplication is in the CONTRACT TESTS, which are
+    // deliberately self-contained: each `it` does its own signup → insert →
+    // assert so a failure is greppable and readable on its own. Extracting shared
+    // helpers across them trades that clarity for indirection, so we don't.
+    // Production code carries zero duplication (verified with this ignore removed).
+    "ignore": ["packages/server/test/**"]
+  },
+
+  "health": {
+    // NO maxCrap override — CRAP is measured against REAL Istanbul coverage via
+    // `bun run audit` (scripts/audit.mjs); at the default threshold of 30 the
+    // Worker (the product) reports zero findings.
+    //
+    // These files are excluded because they are pure Cloudflare/subprocess
+    // INTEGRATION GLUE: the deploy TUI drives `wrangler` against a real Cloudflare
+    // account, and the lifecycle/db commands spawn/detach the local emulator and
+    // run wrangler migrations. They're structurally trivial (cyclomatic ~5) but
+    // can't be unit-tested without a Cloudflare account / a live wrangler
+    // subprocess, so they're validated by the example flow instead. Their pure
+    // helpers (waitForHealth, the deploy config templating, the type mapping) ARE
+    // unit-tested separately and stay gated.
+    "ignore": [
+      "packages/cli/src/index.ts",
+      "packages/cli/src/commands/lifecycle.ts",
+      "packages/cli/src/commands/db.ts"
+    ]
+  }
+}

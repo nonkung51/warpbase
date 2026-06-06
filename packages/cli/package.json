@@ -1,0 +1,25 @@
+{
+  "name": "warpbase",
+  "version": "0.0.0",
+  "description": "The warpbase CLI — a Supabase-compatible BaaS on Cloudflare",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "warpbase": "src/warpbase.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.5.1",
+    "picocolors": "^1.1.1",
+    "wrangler": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@vitest/coverage-istanbul": "~3.0.5",
+    "vitest": "~3.0.5"
+  }
+}
